@@ -97,3 +97,7 @@ header{gap:.5rem}header nav{gap:.65rem}.brand{font-size:1.13rem}.shop{padding:.4
 .escena-panel iframe{width:100%;height:calc(100% - 56px);border:0;visibility:hidden}
 .escena-panel iframe.lista{visibility:visible}
 .escena-interior header,.escena-interior footer,.escena-interior [data-map-return]{display:none}
+
+.escena-inicio .escena-color{pointer-events:none;visibility:hidden;clip-path:var(--revelado,inset(100%))}
+.escena-inicio .escena-color.revelada{visibility:visible}
+.escena-inicio .scene:has(.escena-color.revelada) .zone:hover{background:transparent;box-shadow:none}

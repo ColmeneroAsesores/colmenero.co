@@ -63,3 +63,45 @@ panel.addEventListener('close', () => {
   frame.removeAttribute('src');
   objectLink?.focus({ preventScroll: true });
 });
+
+const scene = viewport.querySelector('.scene');
+const color = scene.querySelector('.escena-color');
+let pointer;
+
+function ocultarColor() {
+  pointer = undefined;
+  color.classList.remove('revelada');
+}
+
+function revelarColor() {
+  if (!pointer || panel.open) return;
+  const { x, y } = pointer;
+  const bounds = scene.getBoundingClientRect();
+  const target = document.elementFromPoint(x, y);
+  if (!target || !scene.contains(target)) {
+    color.classList.remove('revelada');
+    return;
+  }
+
+  const zone = target.closest('.zone');
+  let mask = `circle(44px at ${x - bounds.left}px ${y - bounds.top}px)`;
+  if (zone) {
+    const area = zone.getBoundingClientRect();
+    mask = `inset(${area.top - bounds.top}px ${bounds.right - area.right}px ${bounds.bottom - area.bottom}px ${area.left - bounds.left}px round 12px)`;
+  }
+  color.style.setProperty('--revelado', mask);
+  color.classList.add('revelada');
+}
+
+viewport.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'touch') {
+    ocultarColor();
+    return;
+  }
+  pointer = { x: event.clientX, y: event.clientY };
+  revelarColor();
+});
+viewport.addEventListener('scroll', revelarColor, { passive: true });
+viewport.addEventListener('pointerleave', ocultarColor);
+viewport.addEventListener('click', ocultarColor);
+window.addEventListener('blur', ocultarColor);
