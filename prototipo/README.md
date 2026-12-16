@@ -1,0 +1,9 @@
+# Prototipo de colmenero.co
+
+Sirve esta carpeta como raíz de un servidor estático. Desde aquí, si tienes Python, ejecuta **python -m http.server 8080** y abre **http://localhost:8080/**. Cada carpeta de contenido tiene su propio **index.html**.
+
+- **Ilustración**. En el **index.html** de la raíz, reemplaza el SVG **scene-art** por otro SVG con los mismos IDs de objeto, o usa una imagen con clase **scene-image** y texto alternativo. Conserva la proporción 900 × 1400 o actualiza **aspect-ratio** en **assets/site.css**. Ajusta los selectores de iluminación si cambias los IDs.
+- **Zonas**. En ese mismo **index.html**, cada enlace **zone** define su etiqueta, **href**, objeto y posición. Los valores **x, y, w, h** se expresan como porcentajes y corresponden al centro X, centro Y, ancho y alto. Los equivalentes **mx, my, mw, mh** se aplican en móvil. Si cambias un ID de zona, actualiza el fragmento del enlace de vuelta de la página correspondiente.
+- **Contenido**. Edita el **index.html** de cada carpeta. Los recuadros grises señalan fotos, demos, fichas, créditos y datos aún pendientes.
+- **SEO al publicar**. Retira **noindex, nofollow** solo de páginas con contenido listo y desbloquea esas rutas en **robots.txt** para que el buscador lea sus metadatos. Asigna a cada página lista una URL canónica absoluta con HTTPS y barra final, úsala también en **og:url** y añade **og:image**, **og:image:alt** y **twitter:image** cuando exista la imagen social. Genera **sitemap.xml** solo con las URLs canónicas listas, y decláralo en **robots.txt**. En el prototipo todavía no hay sitemap público.
+- **Sitio vigente**. Antes de publicar, define el destino de las rutas patrimoniales y revisa su convivencia con las nuevas URLs. La carpeta de prototipo se mantiene separada del sitio desplegado.
