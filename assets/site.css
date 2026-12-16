@@ -82,3 +82,17 @@ header{gap:.5rem}header nav{gap:.65rem}.brand{font-size:1.13rem}.shop{padding:.4
 .gallery-caption{display:grid;place-items:center;text-align:center;padding:0 .25rem;font-size:.83rem;line-height:1.15;overflow:auto}
 .gallery button{width:100%;min-height:44px;margin-top:.5rem;padding:.35rem;background:#f6f5f1;color:#242424;border:1px solid #74736f;font:inherit;font-size:.875rem;cursor:pointer}
 .gallery h2{font-size:clamp(1rem,3vw,1.5rem)}
+
+/* Escena interactiva */
+.escena-inicio{background:#fff;min-height:100svh}
+.escena-inicio .scene{width:min(100%,1047px)}
+.escena-inicio .zone::before{content:none}
+.escena-inicio .zone span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0}
+.escena-inicio .zone:is(:hover,:focus-visible){background:#d8c9a529;box-shadow:0 0 1.25rem #e0c78c66}
+.escena-panel{box-sizing:border-box;width:min(92vw,58rem);height:min(82dvh,48rem);max-width:none;max-height:none;border:1px solid #a7a39a;border-radius:.65rem;padding:0;background:#f2f1ee;overflow:hidden}
+.escena-panel::backdrop{background:#24211c77}
+.escena-panel form{display:flex;justify-content:flex-end;padding:.35rem .6rem;border-bottom:1px solid var(--line)}
+.escena-panel button{width:44px;height:44px;background:#fff;border:1px solid var(--line);border-radius:50%;font-size:1.65rem;cursor:pointer}
+.escena-panel iframe{width:100%;height:calc(100% - 56px);border:0;visibility:hidden}
+.escena-panel iframe.lista{visibility:visible}
+.escena-interior header,.escena-interior footer,.escena-interior [data-map-return]{display:none}
