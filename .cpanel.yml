@@ -1,19 +1,4 @@
 ---
 deployment:
   tasks:
-    - >-
-      /bin/bash -euo pipefail -c '
-      umask 022;
-      target="$HOME/public_html";
-      test -d "$target" && test ! -L "$target";
-      test -f index.html;
-      tmp=$(mktemp);
-      trap "rm -f -- \"$tmp\"" EXIT;
-      paths=();
-      for item in index.html aviso-de-privacidad.html terminos-y-condiciones.html robots.txt sitemap.xml apps assets css estrategia favicon js los-amigos media obra proyectos sobre-jorge tienda; do
-        if git cat-file -e "HEAD:$item"; then paths+=("$item"); fi;
-      done;
-      git ls-tree -r HEAD -- "${paths[@]}" | awk "\$1 == 120000 || \$1 == 160000 { bad=1 } END { exit bad }";
-      git archive --format=tar --output="$tmp" HEAD -- "${paths[@]}";
-      tar --extract --file="$tmp" --directory="$target" --no-same-owner --no-overwrite-dir
-      '
+    - /bin/bash scripts/deploy-cpanel.sh . "$(git rev-parse HEAD)"
