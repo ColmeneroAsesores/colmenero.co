@@ -86,10 +86,7 @@ header{gap:.5rem}header nav{gap:.65rem}.brand{font-size:1.13rem}.shop{padding:.4
 /* Escena interactiva */
 .escena-inicio{background:#fff;height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
 .escena-inicio::-webkit-scrollbar{display:none}
-.escena-inicio .scene{width:max(180vw,1050px,145vh);margin:0;cursor:grab;user-select:none;touch-action:pan-x pan-y pinch-zoom}
-.escena-inicio .zone{touch-action:pan-x pan-y pinch-zoom}
-.escena-inicio .scene.arrastrando,.escena-inicio .scene.arrastrando a{cursor:grabbing}
-.escena-inicio .scene.arrastrando .zone:hover{background:transparent;box-shadow:none}
+.escena-inicio .scene{width:100%;margin:0}
 .escena-inicio .zone::before{content:none}
 .escena-inicio .zone span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0}
 .escena-inicio .zone:is(:hover,:focus-visible){background:#d8c9a529;box-shadow:0 0 1.25rem #e0c78c66}
