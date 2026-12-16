@@ -1,32 +1,37 @@
-name: Deploy to HostGator
+name: Validar Colmenero.co
 
 on:
+  pull_request:
+    branches: [main]
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
+  validar:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Validate site
+      - name: Validar sitio
         run: |
           node --check js/script.js
           node scripts/validate-site.mjs
-
-      - name: FTP Deploy
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: /
+      - name: Probar el despliegue en una carpeta aislada
+        run: |
+          ruby -ryaml -e 'puts YAML.load_file(".cpanel.yml").fetch("deployment").fetch("tasks").join("\n")' > "$RUNNER_TEMP/deploy.sh"
+          bash -n "$RUNNER_TEMP/deploy.sh"
+          mkdir -p "$RUNNER_TEMP/hogar-prueba/public_html"
+          printf '%s\n' conservar > "$RUNNER_TEMP/hogar-prueba/public_html/no-borrar.txt"
+          HOME="$RUNNER_TEMP/hogar-prueba" bash "$RUNNER_TEMP/deploy.sh"
+          test -s "$RUNNER_TEMP/hogar-prueba/public_html/index.html"
+          test -s "$RUNNER_TEMP/hogar-prueba/public_html/obra/index.html"
+          test -f "$RUNNER_TEMP/hogar-prueba/public_html/no-borrar.txt"
+          test ! -e "$RUNNER_TEMP/hogar-prueba/public_html/.git"
+          test ! -e "$RUNNER_TEMP/hogar-prueba/public_html/.cpanel.yml"
+          test ! -e "$RUNNER_TEMP/hogar-prueba/public_html/scripts"
