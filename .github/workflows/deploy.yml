@@ -1,11 +1,10 @@
-name: Validar Colmenero.co
+name: Validar y publicar Colmenero.co
 
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,16 +21,47 @@ jobs:
         run: |
           node --check js/script.js
           node scripts/validate-site.mjs
+          bash -n scripts/deploy-cpanel.sh scripts/poll-deploy.sh
       - name: Probar el despliegue en una carpeta aislada
         run: |
-          ruby -ryaml -e 'puts YAML.load_file(".cpanel.yml").fetch("deployment").fetch("tasks").join("\n")' > "$RUNNER_TEMP/deploy.sh"
-          bash -n "$RUNNER_TEMP/deploy.sh"
-          mkdir -p "$RUNNER_TEMP/hogar-prueba/public_html"
-          printf '%s\n' conservar > "$RUNNER_TEMP/hogar-prueba/public_html/no-borrar.txt"
-          HOME="$RUNNER_TEMP/hogar-prueba" bash "$RUNNER_TEMP/deploy.sh"
-          test -s "$RUNNER_TEMP/hogar-prueba/public_html/index.html"
-          test -s "$RUNNER_TEMP/hogar-prueba/public_html/obra/index.html"
-          test -f "$RUNNER_TEMP/hogar-prueba/public_html/no-borrar.txt"
-          test ! -e "$RUNNER_TEMP/hogar-prueba/public_html/.git"
-          test ! -e "$RUNNER_TEMP/hogar-prueba/public_html/.cpanel.yml"
-          test ! -e "$RUNNER_TEMP/hogar-prueba/public_html/scripts"
+          export HOME_PRUEBA="$RUNNER_TEMP/hogar-prueba"
+          mkdir -p "$HOME_PRUEBA/public_html"
+          printf '%s\n' conservar > "$HOME_PRUEBA/public_html/no-borrar.txt"
+          HOME="$HOME_PRUEBA" bash scripts/deploy-cpanel.sh . "$(git rev-parse HEAD)"
+          test -s "$HOME_PRUEBA/public_html/index.html"
+          test -s "$HOME_PRUEBA/public_html/obra/index.html"
+          test "$(cat "$HOME_PRUEBA/public_html/colmenero-release.txt")" = "$(git rev-parse HEAD)"
+          test -f "$HOME_PRUEBA/public_html/no-borrar.txt"
+          test ! -e "$HOME_PRUEBA/public_html/.git"
+          test ! -e "$HOME_PRUEBA/public_html/.cpanel.yml"
+          test ! -e "$HOME_PRUEBA/public_html/scripts"
+
+  produccion:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    environment:
+      name: produccion
+      url: https://colmenero.co/
+    concurrency:
+      group: colmenero-co-produccion
+      cancel-in-progress: false
+    steps:
+      - name: Confirmar la revisión publicada y las páginas públicas
+        shell: bash
+        run: |
+          set -euo pipefail
+          for intento in $(seq 1 42); do
+            if [[ "$(curl -fsS --max-time 12 -H 'Cache-Control: no-cache' "https://colmenero.co/colmenero-release.txt?rev=$GITHUB_SHA&intento=$intento" || true)" == "$GITHUB_SHA" ]]; then
+              curl -fsS --max-time 20 "https://colmenero.co/?rev=$GITHUB_SHA" -o portada.html
+              curl -fsS --max-time 20 "https://colmenero.co/obra/?rev=$GITHUB_SHA" -o obra.html
+              grep -q 'zona-estrategia' portada.html
+              grep -q 'id="galeria"' obra.html
+              echo "Publicado y verificado: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::HostGator no confirmó esta revisión dentro del plazo. Revisa el registro del cron de Colmenero.co."
+          exit 1
