@@ -84,9 +84,8 @@ header{gap:.5rem}header nav{gap:.65rem}.brand{font-size:1.13rem}.shop{padding:.4
 .gallery h2{font-size:clamp(1rem,3vw,1.5rem)}
 
 /* Escena interactiva */
-.escena-inicio{background:#fff;height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
-.escena-inicio::-webkit-scrollbar{display:none}
-.escena-inicio .scene{width:100%;margin:0}
+.escena-inicio{display:grid;place-items:center;background:#fff;height:100vh;height:100dvh}
+.escena-inicio .scene{width:min(100%,69.707vh);width:min(100%,69.707dvh);margin:0}
 .escena-inicio .zone::before{content:none}
 .escena-inicio .zone span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0}
 .escena-inicio .zone:is(:hover,:focus-visible){background:#d8c9a529;box-shadow:0 0 1.25rem #e0c78c66}
@@ -102,6 +101,3 @@ header{gap:.5rem}header nav{gap:.65rem}.brand{font-size:1.13rem}.shop{padding:.4
 .escena-inicio .escena-color.revelada{visibility:visible}
 .escena-inicio .scene:has(.escena-color.revelada) .zone:hover{background:transparent;box-shadow:none}
 
-@media(prefers-reduced-motion:no-preference){
-  .escena-color.expandiendo{transition:clip-path 180ms ease-out}
-}
