@@ -70,7 +70,7 @@ let pointer;
 
 function ocultarColor() {
   pointer = undefined;
-  color.classList.remove('revelada');
+  color.classList.remove('revelada', 'expandiendo');
 }
 
 function revelarColor() {
@@ -84,12 +84,18 @@ function revelarColor() {
   }
 
   const zone = target.closest('.zone');
-  let mask = `circle(44px at ${x - bounds.left}px ${y - bounds.top}px)`;
+  let centerX = x - bounds.left;
+  let centerY = y - bounds.top;
+  let radius = 24;
   if (zone) {
     const area = zone.getBoundingClientRect();
-    mask = `inset(${area.top - bounds.top}px ${bounds.right - area.right}px ${bounds.bottom - area.bottom}px ${area.left - bounds.left}px round 12px)`;
+    centerX = area.left + area.width / 2 - bounds.left;
+    centerY = area.top + area.height / 2 - bounds.top;
+    radius = Math.ceil(Math.hypot(area.width, area.height) / 2) + 12;
   }
-  color.style.setProperty('--revelado', mask);
+
+  color.classList.toggle('expandiendo', Boolean(zone));
+  color.style.setProperty('--revelado', `circle(${radius}px at ${centerX}px ${centerY}px)`);
   color.classList.add('revelada');
 }
 
