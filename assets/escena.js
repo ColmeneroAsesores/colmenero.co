@@ -7,6 +7,7 @@ let objectLink;
 viewport.addEventListener('click', (event) => {
   const link = event.target.closest('a.zone');
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (link.origin !== location.origin) return;
   event.preventDefault();
   objectLink = link;
   const title = link.textContent.trim();
