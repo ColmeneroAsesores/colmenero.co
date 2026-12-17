@@ -101,3 +101,7 @@ header{gap:.5rem}header nav{gap:.65rem}.brand{font-size:1.13rem}.shop{padding:.4
 .escena-inicio .escena-color{pointer-events:none;visibility:hidden;clip-path:var(--revelado,inset(100%))}
 .escena-inicio .escena-color.revelada{visibility:visible}
 .escena-inicio .scene:has(.escena-color.revelada) .zone:hover{background:transparent;box-shadow:none}
+
+@media(prefers-reduced-motion:no-preference){
+  .escena-color.expandiendo{transition:clip-path 180ms ease-out}
+}
