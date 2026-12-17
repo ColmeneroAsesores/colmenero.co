@@ -10,7 +10,7 @@ command -v git >/dev/null || export PATH="/usr/local/cpanel/3rdparty/bin:$PATH"
 exec 9>"$HOME/.colmenero-deploy.lock"
 flock 9
 paths=()
-for item in index.html aviso-de-privacidad.html terminos-y-condiciones.html robots.txt sitemap.xml apps assets css estrategia favicon js los-amigos media obra proyectos sobre-jorge tienda; do
+for item in index.html aviso-de-privacidad.html terminos-y-condiciones.html robots.txt sitemap.xml apps assets css estrategia favicon js los-amigos media mogoove obra proyectos sobre-jorge tienda; do
   if git -C "$repo" cat-file -e "$sha:$item"; then paths+=("$item"); fi
 done
 git -C "$repo" cat-file -e "$sha:index.html"
